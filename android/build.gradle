@@ -19,3 +19,4 @@ buildscript {
 }
 
 apply plugin: "com.facebook.react.rootproject"
+// fonts.gradle is not needed with modern autolinking; remove to avoid missing path errors
