@@ -10,11 +10,14 @@ import SafetyScreen from '../screens/SafetyScreen';
 import DiaryScreen from '../screens/DiaryScreen';
 import MapScreen from '../screens/MapScreen';
 import TripDetailScreen from '../screens/TripDetailScreen';
+import StartScreen from '../screens/StartScreen';
+import HomeScreen from '../screens/HomeScreen';
 
 import { useApp } from '../context/AppContext';
 import { Trip } from '../types';
 
 export type RootStackParamList = {
+  Start: undefined;
   Login: undefined;
   Main: undefined;
   TripDetail: { trip: Trip };
@@ -43,6 +46,10 @@ const TabNavigator = () => (
       headerTitle: 'Smart Travel App (Demo)'
     })}
   >
+    <Tab.Screen name="Home" component={HomeScreen} options={{
+      tabBarIcon: ({ color, size }) => <Icon name="home" size={size} color={color} />,
+      headerTitle: 'Home'
+    }} />
     <Tab.Screen name="Trips" component={TripsScreen} />
     <Tab.Screen name="Safety" component={SafetyScreen} />
     <Tab.Screen name="Diary" component={DiaryScreen} />
@@ -56,11 +63,18 @@ export default function AppNavigator(): React.ReactElement {
     <NavigationContainer>
       <Stack.Navigator>
         {!user ? (
-          <Stack.Screen 
-            name="Login" 
-            component={LoginScreen} 
-            options={{ headerShown: false }}
-          />
+          <>
+            <Stack.Screen 
+              name="Start" 
+              component={StartScreen} 
+              options={{ headerShown: false }}
+            />
+            <Stack.Screen 
+              name="Login" 
+              component={LoginScreen} 
+              options={{ headerShown: false }}
+            />
+          </>
         ) : (
           <>
             <Stack.Screen 

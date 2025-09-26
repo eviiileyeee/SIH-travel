@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { View, FlatList, StyleSheet, Alert } from 'react-native';
+import { View, FlatList, StyleSheet, Alert, Text } from 'react-native';
 import { Card, Title, Paragraph, FAB, Portal, Dialog, TextInput, Button, Chip } from 'react-native-paper';
+import Icon from '../components/Icon';
 import { useApp } from '../context/AppContext';
 import { Trip, DiaryEntry } from '../types';
 
@@ -49,17 +50,31 @@ export default function DiaryScreen(): React.ReactElement {
         <View style={styles.tripHeader}>
           <Title style={styles.tripTitle}>{item.origin} → {item.destination}</Title>
           {item.diaryEntry && (
-            <Chip style={styles.moodChip}>
-              {item.diaryEntry.mood}
-            </Chip>
+            <Chip style={styles.moodChip}>{item.diaryEntry.mood}</Chip>
           )}
         </View>
-        
-        <View style={styles.tripInfo}>
-          <Paragraph>📅 {item.date} • ⏰ {item.time}</Paragraph>
-          <Paragraph>🚌 {item.mode} • 📏 {item.distance}</Paragraph>
+
+        <View style={styles.metaRow}>
+          <View style={styles.rowCenter}>
+            <Icon name="calendar" size={14} color="#6B7280" />
+            <Text style={styles.metaText}>{item.date}</Text>
+          </View>
+          <View style={styles.rowCenter}>
+            <Icon name="clock" size={14} color="#6B7280" />
+            <Text style={styles.metaText}>{item.time}</Text>
+          </View>
         </View>
-        
+        <View style={[styles.metaRow, { marginTop: 4 }]}>
+          <View style={styles.rowCenter}>
+            <Icon name="bus" size={14} color="#6B7280" />
+            <Text style={styles.metaText}>{item.mode}</Text>
+          </View>
+          <View style={styles.rowCenter}>
+            <Icon name="map-marker-distance" size={14} color="#6B7280" />
+            <Text style={styles.metaText}>{item.distance}</Text>
+          </View>
+        </View>
+
         {item.diaryEntry ? (
           <View style={styles.diaryEntry}>
             <Paragraph style={styles.noteText}>"{item.diaryEntry.note}"</Paragraph>
@@ -88,7 +103,7 @@ export default function DiaryScreen(): React.ReactElement {
         renderItem={renderTrip}
         keyExtractor={(item) => item.id.toString()}
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.list}
+        contentContainerStyle={[styles.list, styles.padBottom]}
       />
 
       <FAB
@@ -171,10 +186,15 @@ const styles = StyleSheet.create({
   list: {
     padding: 16,
   },
+  padBottom: { paddingBottom: 96 },
   card: {
     marginBottom: 12,
     elevation: 4,
+    borderRadius: 16,
   },
+  rowCenter: { flexDirection: 'row', alignItems: 'center' },
+  metaRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  metaText: { marginLeft: 6, color: '#6B7280', fontSize: 12 },
   tripHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',

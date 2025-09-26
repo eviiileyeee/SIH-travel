@@ -117,3 +117,6 @@ dependencies {
         implementation jscFlavor
     }
 }
+
+// Ensure vector icon fonts from react-native-vector-icons are bundled in the APK
+apply from: "../../node_modules/react-native-vector-icons/fonts.gradle"
